@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/common/section-heading";
 import { Button } from "@/components/ui/button";
 import { tracks } from "@/content/tracks";
 
 export function TracksSection({
   showAllTopics = false,
+  muted = false,
 }: {
   showAllTopics?: boolean;
+  muted?: boolean;
 }) {
   return (
-    <section className="py-section">
+    <section className={cn("py-section", muted && "bg-surface")}>
       <div className="container-page">
         <SectionHeading
           eyebrow="Call for Papers"

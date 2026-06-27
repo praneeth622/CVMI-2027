@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, Globe2, BookOpen } from "lucide-react";
 import { Hero } from "@/components/sections/hero";
@@ -5,11 +6,13 @@ import { Highlights } from "@/components/sections/highlights";
 import { TracksSection } from "@/components/sections/tracks-section";
 import { SpeakersPreview } from "@/components/sections/speakers-preview";
 import { SponsorsSection } from "@/components/sections/sponsors-section";
+import { CampusGallery } from "@/components/sections/campus-gallery";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { SectionHeading } from "@/components/common/section-heading";
 import { DatesTimeline } from "@/components/common/dates-timeline";
 import { Button } from "@/components/ui/button";
 import { conference } from "@/content/conference";
+import { campusGallery } from "@/content/gallery";
 
 export default function HomePage() {
   return (
@@ -62,16 +65,46 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <div className="rounded-md border border-border bg-surface p-6 sm:p-8">
-            <p className="label-eyebrow mb-5">Important Dates</p>
+          <div className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-[var(--shadow-ambient)]">
+              <Image
+                src={campusGallery[0].src}
+                alt={campusGallery[0].alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            {/* floating accent badge */}
+            <div className="absolute -bottom-5 -left-3 hidden rounded-md border border-border bg-card px-5 py-4 shadow-[var(--shadow-ambient)] sm:block">
+              <p className="text-2xl font-bold text-maroon">{conference.edition}</p>
+              <p className="text-xs uppercase tracking-wide text-on-surface-variant">
+                Edition of CVMI
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Important dates */}
+      <section className="bg-surface py-section">
+        <div className="container-page">
+          <SectionHeading
+            align="center"
+            eyebrow="Mark Your Calendar"
+            title="Important Dates"
+            description="Key deadlines for submissions and registration leading up to the conference."
+          />
+          <div className="mx-auto mt-12 max-w-2xl rounded-lg border border-border bg-card p-6 sm:p-10">
             <DatesTimeline />
           </div>
         </div>
       </section>
 
       <Highlights />
-      <TracksSection />
+      <TracksSection muted />
       <SpeakersPreview />
+      <CampusGallery muted />
       <SponsorsSection />
       <CtaBanner />
     </>

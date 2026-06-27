@@ -8,9 +8,9 @@ const tierStyle: Record<string, string> = {
   Silver: "text-on-surface-variant",
 };
 
-export function SponsorsSection() {
+export function SponsorsSection({ muted = false }: { muted?: boolean }) {
   return (
-    <section className="py-section">
+    <section className={cn("py-section", muted && "bg-surface")}>
       <div className="container-page">
         <SectionHeading
           eyebrow="Our Partners"

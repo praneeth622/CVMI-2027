@@ -98,4 +98,13 @@ action, or a service such as Resend/Formspree.
   `components/layout/logo.tsx`.
 - Speaker & committee photos → add to `public/images/` and set the `image` field in the
   relevant `content/*.ts` entry (the UI falls back to initials avatars when absent).
-- `app/favicon.ico` and Open Graph image.
+- The brand favicon is `app/icon.svg` (Next.js generates the favicon from it). Add an Open
+  Graph preview image (1200×630) for richer social sharing.
+
+## Image credits
+
+Campus photography in `public/images/campus/` is sourced from Wikimedia Commons
+(© Sharath C / User:SharathC01, licensed **CC BY-SA 4.0**) and is used here as
+placeholder imagery. Attribution is shown on the pages that use it (configured in
+`content/gallery.ts`). For the production site, replace these with the institute's own
+high-resolution photography.

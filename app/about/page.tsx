@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { PageHero } from "@/components/common/page-hero";
 import { SectionHeading } from "@/components/common/section-heading";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { conference } from "@/content/conference";
 import { history } from "@/content/history";
+import { campusGallery, imageCredit } from "@/content/gallery";
 
 export const metadata: Metadata = {
   title: "About",
@@ -92,14 +94,24 @@ export default function AboutPage() {
                 vision and machine intelligence.
               </p>
             </div>
-            <div className="rounded-md border border-border bg-card p-8 text-center">
-              <p className="text-2xl font-bold text-maroon">{conference.host.name}</p>
-              <p className="mt-2 text-sm text-on-surface-variant">
-                {conference.host.motto}
-              </p>
-              <div className="mt-6 border-t border-border pt-6 text-sm text-on-surface-variant">
-                {conference.venue.addressLines.join(", ")}
+            <div>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-[var(--shadow-ambient)]">
+                <Image
+                  src={campusGallery[0].src}
+                  alt={campusGallery[0].alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-bottom"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/70 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 p-5 text-white">
+                  <p className="text-xl font-bold">{conference.host.name}</p>
+                  <p className="text-sm text-white/80">{conference.host.motto}</p>
+                </div>
               </div>
+              <p className="mt-2 text-right text-xs text-muted-foreground">
+                {imageCredit}
+              </p>
             </div>
           </div>
         </div>

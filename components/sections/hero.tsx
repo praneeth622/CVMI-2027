@@ -1,42 +1,64 @@
+import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, MapPin, ArrowRight, FileText } from "lucide-react";
+import { CalendarDays, MapPin, ArrowRight, FileText, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/components/common/countdown";
 import { conference } from "@/content/conference";
+import { heroImage } from "@/content/gallery";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-maroon-dark text-white">
-      {/* layered background */}
+    <section className="relative isolate overflow-hidden bg-maroon-dark text-white">
+      {/* Campus photograph */}
+      <Image
+        src={heroImage.src}
+        alt={heroImage.alt}
+        fill
+        priority
+        sizes="100vw"
+        className="-z-10 object-cover object-bottom"
+      />
+      {/* Legibility scrims */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-br from-maroon-dark via-maroon to-[#7a0420]"
+        className="absolute inset-0 -z-10 bg-gradient-to-tr from-maroon-dark via-maroon-dark/92 to-maroon-dark/55"
       />
       <div
         aria-hidden
-        className="absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute -right-24 -top-24 size-96 rounded-full bg-gold/20 blur-3xl"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-maroon-dark/70 via-transparent to-maroon-dark/85"
       />
 
-      <div className="container-page relative grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_1fr] lg:py-28">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur">
+      <div className="container-page relative grid items-center gap-y-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-x-16 lg:py-24">
+        {/* Headline column */}
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] backdrop-blur">
+            <Sparkles className="size-3.5 text-gold-soft" />
             {conference.edition} IEEE International Conference
           </span>
 
-          <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Computer Vision &amp; Machine Intelligence
+          <h1 className="mt-6 text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
+            Computer Vision &amp;
+            <br />
+            <span className="relative whitespace-nowrap">
+              Machine Intelligence
+              <svg
+                aria-hidden
+                viewBox="0 0 300 12"
+                preserveAspectRatio="none"
+                className="absolute -bottom-2 left-0 h-3 w-full text-gold"
+              >
+                <path
+                  d="M2 8 C 80 2, 220 2, 298 8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg text-white/80">
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85">
             {conference.tagline}
           </p>
 
@@ -54,7 +76,7 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <Button
               asChild
-              className="h-12 bg-white px-6 text-base font-semibold text-maroon hover:bg-white/90"
+              className="h-12 bg-white px-6 text-base font-semibold text-maroon shadow-lg shadow-black/20 hover:bg-white/90"
             >
               <Link href="/registration">
                 Register Now <ArrowRight className="size-4" />
@@ -63,7 +85,7 @@ export function Hero() {
             <Button
               asChild
               variant="outline"
-              className="h-12 border-white/40 bg-transparent px-6 text-base font-semibold text-white hover:bg-white/10 hover:text-white"
+              className="h-12 border-white/40 bg-white/5 px-6 text-base font-semibold text-white backdrop-blur hover:bg-white/15 hover:text-white"
             >
               <Link href="/cfp">
                 <FileText className="size-4" /> Call for Papers
@@ -72,26 +94,36 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="lg:justify-self-end">
-          <p className="mb-4 text-sm font-medium uppercase tracking-wider text-white/60">
+        {/* Floating details card */}
+        <div className="rounded-xl border border-white/15 bg-white/10 p-6 shadow-2xl shadow-black/30 backdrop-blur-md sm:p-8 lg:justify-self-end">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
             Conference begins in
           </p>
-          <Countdown target={conference.dates.start} />
-          <div className="mt-8 grid grid-cols-3 gap-3 text-center">
+          <div className="mt-4">
+            <Countdown target={conference.dates.start} />
+          </div>
+
+          <div className="mt-7 grid grid-cols-3 gap-3 border-t border-white/15 pt-6 text-center">
             {[
-              { value: "4", label: "Research Tracks" },
+              { value: "4", label: "Tracks" },
               { value: "8+", label: "Keynotes" },
               { value: "3", label: "Days" },
             ].map((s) => (
-              <div
-                key={s.label}
-                className="rounded-md border border-white/15 bg-white/5 px-3 py-4 backdrop-blur"
-              >
+              <div key={s.label}>
                 <p className="text-2xl font-bold text-white">{s.value}</p>
-                <p className="mt-1 text-xs text-white/70">{s.label}</p>
+                <p className="mt-0.5 text-[11px] uppercase tracking-wide text-white/65">
+                  {s.label}
+                </p>
               </div>
             ))}
           </div>
+
+          <p className="mt-6 text-center text-xs text-white/70">
+            Proceedings in{" "}
+            <span className="font-semibold text-gold-soft">
+              {conference.publication.proceedings}
+            </span>
+          </p>
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/common/section-heading";
 import { highlights } from "@/content/highlights";
 
@@ -19,9 +20,9 @@ const icons: Record<string, LucideIcon> = {
   Users,
 };
 
-export function Highlights() {
+export function Highlights({ muted = false }: { muted?: boolean }) {
   return (
-    <section className="bg-surface py-section">
+    <section className={cn("py-section", muted && "bg-surface")}>
       <div className="container-page">
         <SectionHeading
           eyebrow="Why Attend"

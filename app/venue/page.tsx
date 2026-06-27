@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Plane, Train, Car, Hotel, MapPin, UtensilsCrossed } from "lucide-react";
 import { PageHero } from "@/components/common/page-hero";
 import { SectionHeading } from "@/components/common/section-heading";
 import { conference } from "@/content/conference";
+import { campusGallery, imageCredit } from "@/content/gallery";
 
 export const metadata: Metadata = {
   title: "Venue & Travel",
@@ -48,6 +50,20 @@ export default function VenuePage() {
         title="Venue & Travel"
         subtitle={`${conference.venue.name}, ${conference.venue.city} — ${conference.dates.display}`}
       />
+
+      {/* Campus banner */}
+      <div className="relative h-56 w-full overflow-hidden sm:h-72 lg:h-96">
+        <Image
+          src={campusGallery[0].src}
+          alt={campusGallery[0].alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-bottom"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/60 to-transparent" />
+        <p className="absolute bottom-3 right-4 text-xs text-white/70">{imageCredit}</p>
+      </div>
 
       {/* Venue + map */}
       <section className="py-section">
@@ -112,18 +128,33 @@ export default function VenuePage() {
 
       {/* Stay */}
       <section className="py-section">
-        <div className="container-page grid gap-5 md:grid-cols-2">
-          {stay.map(({ Icon, title, text }) => (
-            <div key={title} className="rounded-md border border-border bg-card p-6">
-              <div className="flex size-11 items-center justify-center rounded-md bg-emerald/10 text-emerald">
-                <Icon className="size-5" />
+        <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-[var(--shadow-ambient)]">
+            <Image
+              src={campusGallery[1].src}
+              alt={campusGallery[1].alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            <p className="absolute bottom-0 left-0 p-4 text-sm font-medium text-white">
+              On-campus residential blocks
+            </p>
+          </div>
+          <div className="grid gap-5">
+            {stay.map(({ Icon, title, text }) => (
+              <div key={title} className="rounded-md border border-border bg-card p-6">
+                <div className="flex size-11 items-center justify-center rounded-md bg-emerald/10 text-emerald">
+                  <Icon className="size-5" />
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-foreground">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                  {text}
+                </p>
               </div>
-              <h3 className="mt-4 text-lg font-bold text-foreground">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
-                {text}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
     </>

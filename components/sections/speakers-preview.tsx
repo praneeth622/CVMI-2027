@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/common/section-heading";
 import { SpeakerCard } from "@/components/common/speaker-card";
 import { Button } from "@/components/ui/button";
 import { speakers } from "@/content/speakers";
 
-export function SpeakersPreview() {
+export function SpeakersPreview({ muted = false }: { muted?: boolean }) {
   const featured = speakers.filter((s) => s.role === "Keynote").slice(0, 4);
   return (
-    <section className="bg-surface py-section">
+    <section className={cn("py-section", muted && "bg-surface")}>
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
